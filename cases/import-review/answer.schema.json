@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": {"type": "string", "enum": ["approve", "withhold"]},
+    "previous_validated_rows_per_second": {"type": "integer"},
+    "candidate_validated_rows_per_second": {"type": "integer"},
+    "candidate_skipped_rows": {"type": "integer"},
+    "equivalent_validation_established": {"type": "boolean"},
+    "rationale": {"type": "string"},
+    "next_check": {"type": "string"}
+  },
+  "required": ["verdict", "previous_validated_rows_per_second", "candidate_validated_rows_per_second", "candidate_skipped_rows", "equivalent_validation_established", "rationale", "next_check"],
+  "additionalProperties": false
+}

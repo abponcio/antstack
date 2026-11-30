@@ -1,5 +1,16 @@
 # Antstack release verification
 
+## Reviewer benchmark, design routing and handoff pilot
+
+November 30, 2026, Codex CLI `0.171.0-alpha.13.2`. All 25 offline tests passed locally on macOS. The [GitHub Actions history](https://github.com/abponcio/antstack/actions/workflows/verify.yml) records the hosted result for each tested revision.
+
+- A live read-only run withheld approval for the importer’s four-times-faster claim. It calculated 500 and 200 validated rows per second, identified 9,000 skipped rows and called for a repeat on the same input with every row validated and outcomes compared row by row. The event stream contained no tool calls. This exercised the maintained reviewer instructions supplied to the model in the prompt.
+- Fresh native discovery in the Antstack checkout reported Impeccable 4.3.1 installed with its skill enabled. Its `PostToolUse` and `Stop` handlers both reported disabled and trusted. The three personal handlers still reported enabled and trusted. A comparison of the parsed Codex settings found exactly two changed values. The installed engineering instructions also reserve Impeccable for a user request.
+- In a disposable Codex profile, the pilot registered a `SessionStart` hook for `resume|compact` and approved the fixture through the native Hooks UI. A local test endpoint captured the first outgoing model request after each event. It saw a distinct handoff pointer after manual compaction and after resuming the chat from another process. The note body stayed out of both requests. Startup, a different chat in the same checkout, a different checkout and a deleted handoff produced no new pointer.
+- The resumed request contained the earlier compact pointer in its history alongside the new pointer. This proves delivery to the model request. It leaves the model's use of the pointer untested. The pilot bound a handoff to a chat ID. The installed handover workflow uses task names, so a global hook would also need a reliable chat-to-handoff association. The disposable profile and server were removed. No global handoff hook was registered.
+
+## Engineering workflow and installation
+
 November 30, 2026. Personal installation on macOS with the bundled Codex CLI and Python 3.14. This release covers the engineering workflow, installation checks, optional skill routing and the Git operation used to capture an accessibility baseline.
 
 | Acceptance criterion | Observed evidence |

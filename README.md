@@ -44,6 +44,16 @@ Antstack expects the account or workspace to supply its own user-authorization, 
 
 The two checkers are read-only by default. They can detect divergence when run. Neither is a scheduled monitor. An installation matching its source can still make a poor engineering decision, which is why the behavioral cases are separate.
 
+GitHub Actions runs the offline test suite on every pull request and push to `main`, using Python 3.12 on Linux. To exercise the reviewer itself, run this from the checkout with a signed-in Codex CLI:
+
+```sh
+python3 -B tools/review_case.py
+```
+
+The command gives a fresh, read-only Codex run the repository's reviewer instructions and a fictional importer benchmark. It checks the verdict, the completed work per second and whether equivalent validation was demonstrated. Read the returned rationale and proposed follow-up before accepting the result. The live check uses your signed-in Codex provider. CI tests the harness offline.
+
+Impeccable is available by request. For example, “Use Impeccable to critique the checkout screen.” The personal Codex installation disables the plugin’s post-edit and end-of-turn hooks. After a plugin update, inspect its entries in `/hooks` and verify that any automatic design checks still match your preference.
+
 ## Using the stack
 
 - **Small fix** — “Correct the booking reference label and verify the rendered text.”
