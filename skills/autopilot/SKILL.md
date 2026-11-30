@@ -7,7 +7,17 @@ description: >-
 # Autopilot
 Match the action to the request. A status check reads the PR once and reports. A monitoring request follows the named condition. For a request to make a PR ready, establish which changes, pushes, replies and thread resolutions are authorized. Access to a control is separate from the user's authorization. Apply the steps below within that scope. Draft suggested replies locally if posting is outside scope.
 
-A merge-ready result means the PR is mergeable, required CI is green, and every active unresolved comment has been triaged.
+## Readiness verdict
+
+Use fresh GitHub evidence for the named PR and its target branch. Record `headRefOid`, `state`, `isDraft`, `mergeable`, `mergeStateStatus` and `reviewDecision`. Check the required CI results, active review threads and any applicable merge restrictions. Prefer the available GitHub connector. If its response omits a gate, use another authorized read surface such as the PR's merge panel. With the CLI, `gh pr view` exposes the named fields and `gh pr checks --required` filters the check results.
+
+All of these conditions must hold for the same revision before reporting **merge-ready**.
+
+- The PR is open, out of draft, and conflict-free against its current base.
+- GitHub accepts all required checks and reviews under the current base rules. An explicit finding that no checks or approvals are required satisfies that gate. Empty results, missing access or an approval attached to an earlier commit alone leave the gate unverified.
+- Every active thread has been triaged, and every conversation GitHub requires resolved is resolved. The base branch's protections and rulesets permit an ordinary merge now. For a required queue, report eligibility to enter the queue or its current queued status as GitHub shows it.
+
+If gathering evidence takes several reads, recheck the head, base and merge status before giving the verdict. Repeat the affected checks if the revision or target changed. Report a known blocker directly, such as “CI passed, awaiting required approval.” If GitHub is still calculating mergeability or the available evidence cannot establish a gate, say which gate is pending or unverified. An admin bypass or available auto-merge action does not establish readiness.
 
 ## Operating loop
 Refresh live PR state at the start of every pass (for example `gh pr view` and `gh pr checks`); never act on stale state from an earlier pass. Work blockers in strict priority order:
@@ -47,4 +57,4 @@ Never change CI checks, workflows, or configs just to make failures pass, and ne
 - Never merge the PR, enable auto-merge, or mark a draft ready yourself; report readiness and leave PR state changes to the user.
 
 ## Reporting
-Lead with the cause when reporting an action or finding. If you are blocked, say so immediately with what you tried and what you need; never end a pass silently. Report success only after a fresh status read shows the PR mergeable and green with all comments triaged.
+Lead with the verdict for the checked revision and the blocker, if any. If you are blocked, say what you tried and what you need. A status-only request ends after the read. Monitoring continues through the user's requested condition.

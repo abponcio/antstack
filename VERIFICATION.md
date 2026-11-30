@@ -1,5 +1,13 @@
 # Antstack release verification
 
+## Laptop test command, PR readiness and prompt delivery
+
+November 30, 2026. A local Vitest 2.1.1 checkout using Node 18.18.0 ran the laptop command from its effective project override with a single test-file argument. All three tests passed with one worker and a 1,536 MiB Node heap limit. Sampled peak RSS for the process group was 434 MiB. This exercised the command on one file. Vite also reported unrelated tsconfig warnings from existing scratch checkouts.
+
+A fresh independent reviewer used the installed Autopilot skill on all eight fictional PR snapshots. It called only PRs 2 and 5 merge-ready. It distinguished queue eligibility, a missing approval, a new unverified revision, unavailable branch policy, a draft and an unresolved required conversation. The exercise used supplied evidence without changing a PR.
+
+The fresh-prompt check verified the complete global instructions, Autopilot catalog path and native reviewer description outside a project, then checked the project's delivered rules. It passed for Antstack and for a local project override containing the maintained Vitest recipe. All 31 offline tests passed. The installation and routing checks also passed.
+
 ## Live progress and decision rules
 
 On November 30, 2026, a fresh Codex process outside this checkout loaded the four revised rules and the instruction to check recorded decisions when continuing work. The installation checker matched 37 managed files and both global sections. The account-specific warehouse write rule matched the local HelloChef data skill in a separate comparison. All 25 repository tests passed locally.

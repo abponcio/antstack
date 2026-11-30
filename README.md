@@ -15,6 +15,7 @@ The assumption checks draw on pstack’s [Attack the Premise](https://github.com
 | [Codex skills](codex-skills) | Same relative paths under `~/.codex/skills/`. Includes the canonical reviewer, TDD, planning, implementation and codebase design. |
 | [Shared personal skills](skills) | Same relative paths under `~/.agents/skills/`. Includes UAT, handover, PR scope, and the accessibility baseline exporter. |
 | [Routing policy](routing.json) | Three overlapping Cowork skills are suppressed by installed manifest path. Bencium design is explicitly invoked. Other capabilities remain with their providers. |
+| [Vitest 2 laptop command](templates/vitest-2-laptop.md) | Copy the named section into a local project override after confirming the project uses the matching Yarn script, Node version file and Vitest flags. Check delivery with the project-rule check below. |
 | [Workspace](templates/workspace.md) and [repository](templates/repository.md) templates | Starting points for a new project. Actual product decisions and release runbooks belong in that project. |
 
 ## Maintain and verify
@@ -39,10 +40,10 @@ Antstack expects the account or workspace to supply its own user-authorization, 
    python3 tools/routing.py --apply
    ```
 
-4. Recheck both tools and open a fresh Codex process to verify effective skill discovery and prompt visibility. A plugin update can introduce a new cache path. The routing checker reports pending paths, and `--apply` reconciles them. Rerun the [behavioral case](cases/assumptions.md) after meaningful changes to the workflow or host.
+4. Recheck both tools. Run `python3 -B tools/check_prompt.py` to verify the instructions, skill, and role delivered outside a project and inside this checkout. For a project that uses the Vitest laptop command, run `python3 -B tools/check_prompt.py --project /path/to/repo --project-rule-file templates/vitest-2-laptop.md` from Antstack. The check compares the actual fresh prompt with the expected instructions and recipe. Run it locally with the installed Codex CLI. A plugin update can introduce a new cache path. The routing checker reports pending paths, and `--apply` reconciles them. Rerun the [behavioral case](cases/assumptions.md) after meaningful changes to the workflow or host.
 5. Commit the reviewed sources and record the version and evidence. Use a trusted commit or reviewed diff as the source for drift checks. Reverting a source change and promoting the reviewed previous version restores its behavior. For routing, revert only the affected Antstack-owned entries after comparing live settings.
 
-The two checkers are read-only by default. They can detect divergence when run. Neither is a scheduled monitor. An installation matching its source can still make a poor engineering decision, which is why the behavioral cases are separate.
+The installation, routing and fresh-prompt checks are read-only by default. Run them after workflow changes to detect drift. An installation matching its source can still make a poor engineering decision, which is why the behavioral cases are separate.
 
 GitHub Actions runs the offline test suite on every pull request and push to `main`, using Python 3.12 on Linux. To exercise the reviewer itself, run this from the checkout with a signed-in Codex CLI:
 
@@ -50,7 +51,7 @@ GitHub Actions runs the offline test suite on every pull request and push to `ma
 python3 -B tools/review_case.py
 ```
 
-The command gives a fresh, read-only Codex run the repository's reviewer instructions and a fictional importer benchmark. It checks the verdict, the completed work per second and whether equivalent validation was demonstrated. Read the returned rationale and proposed follow-up before accepting the result. The live check uses your signed-in Codex provider. CI tests the harness offline.
+The command gives a fresh, read-only Codex run the repository's reviewer instructions and a fictional importer benchmark. It checks the verdict, the completed work per second and whether equivalent validation was demonstrated. Read the returned rationale and proposed follow-up before accepting the result. The live check uses your signed-in Codex provider. CI tests the harness offline. For a PR readiness change, use the fictional [Autopilot readiness cases](cases/autopilot-readiness.md) to exercise a fresh reviewer on the installed skill.
 
 Impeccable is available by request. For example, “Use Impeccable to critique the checkout screen.” The personal Codex installation disables the plugin’s post-edit and end-of-turn hooks. After a plugin update, inspect its entries in `/hooks` and verify that any automatic design checks still match your preference.
 
