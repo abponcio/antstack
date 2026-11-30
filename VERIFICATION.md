@@ -1,5 +1,11 @@
 # Antstack release verification
 
+## Live progress and decision rules
+
+On November 30, 2026, a fresh Codex process outside this checkout loaded the four revised rules and the instruction to check recorded decisions when continuing work. The installation checker matched 37 managed files and both global sections. The account-specific warehouse write rule matched the local HelloChef data skill in a separate comparison. All 25 repository tests passed locally.
+
+An independent reviewer exercised the fictional Harbor repair case. The older repair existed at position 62. The lookup returned the record at position 60 and missed the one at 61. Retrying the older slip one, two, four and five times returned the same miss. The reviewer recommended looking up the slip within the authorized workshop and left partner access for the product owner to define. The case exercised decision handling. The prompt check covered instruction delivery for visual plans, local builds and data routing.
+
 ## Visual planning and prototype direction
 
 November 30, 2026. Fresh read-only CLI trials used two fictional briefs. The café plan kept the existing ticket number and Ready control. The first run assumed partial pickup was allowed. After tightening the walkthrough instruction, the same brief produced a question about handing over one sandwich or waiting for both. The trial ended at that decision. For the new family night-sky guide, the model used the supplied field-notebook reference, a dim chart, and a dated sighting entry that the family could check afterward. Both were planning exercises in chat.
