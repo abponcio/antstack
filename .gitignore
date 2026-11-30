@@ -1,0 +1,6 @@
+.scratch/
+activation*.patch
+activation-sha256.json
+__pycache__/
+*.pyc
+.DS_Store

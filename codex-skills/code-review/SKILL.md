@@ -1,0 +1,40 @@
+---
+name: code-review
+description: Review task-owned committed and working-tree changes for requirement correctness, regressions, security, performance, testing, standards, and unnecessary complexity.
+---
+
+# Code Review
+
+Use one complete review with correctness, specification, standards, and simplicity lenses. Independent reviewers are optional when justified by risk, requested by the user, and permitted by the active delegation policy; they are not a prerequisite. The primary agent owns the sequential heavy-verification queue.
+
+## Establish the complete scope
+
+1. Read applicable instructions and resolve the Git root. Reuse the supplied requirement/spec, starting commit, and recorded pre-existing changes. Missing a standalone spec or issue tracker is not a blocker; review against the user requirement and disclose missing evidence.
+2. Determine the user's requested scope. Prefer an explicit range or PR base, then the recorded starting point, then verified repository metadata. Infer discoverable facts before asking; ask only when ambiguity prevents a meaningful review. Pause after any actual question.
+3. For branch work, inspect `git diff <verified-base>...HEAD` and relevant commits. For a specific commit, inspect that commit directly even if it is already on the base branch. Do not assume `main`, or treat the feature's upstream as its base.
+4. Also inspect `git status --short`, `git diff --cached`, `git diff`, and relevant `git ls-files --others --exclude-standard` contents. Include task-owned additions, deletions, and renames. An explicit committed-only scope can exclude working changes; otherwise account for them and separate unrelated/pre-existing work.
+5. Only report nothing to review after checking all applicable scopes. A clean branch diff alone does not establish an empty implementation. Do not switch branches, stash, or rewrite work merely to review; inspect the requested revision or a suitable isolated checkout when needed.
+
+## Review the behavior
+
+Trace affected callers, contracts, state, persistence, and consumers. Check:
+
+- Each acceptance criterion and important failure path, including incorrect assumptions and missing behavior.
+- Real regressions, duplicate actions, partial failures, retries, races, invalid/empty values, and existing-data compatibility where relevant.
+- Permissions, trust boundaries, validation, secrets, transaction safety, and data integrity.
+- At a changed data boundary, trace the real entry point through the request and server lookup to persistence. Compare the requested scope with the data read, transferred and returned. Check where permissions, filters and limits apply, and what grows with the dataset. A small response can hide unbounded server work.
+- Challenge the plausible shortcut. For example, for a detail link, start cold with a valid record outside the current list page and inspect the request and lookup. For a state change, reload and inspect the persisted result. Pick the case that actually distinguishes the implementations.
+- Material performance effects at the expected load. Distinguish a source finding from a measured runtime cost.
+- Meaningful tests of observable behavior and concrete missing coverage.
+- Repository standards, maintainable responsibility boundaries, and unnecessary code, duplication, or abstraction. Style preferences are not defects.
+- For UI changes, directly assess relevant accessibility, clarity, interactions, and responsive behavior; preserve branding and existing components.
+
+Prefer the clearest complete design that meets the contract and the expected workload. Judge reuse by its behavior and cost at the caller and data owner. Engineering or domain skills can supply relevant coverage, but do not automatically run several equivalent reviews or repeat their output.
+
+A finding needs a concrete trigger or unmet requirement, source location, and impact. Inspect the relevant surrounding code before reporting it. Deduplicate shared root causes and distinguish confirmed bugs, realistic risks, and verification gaps. A simplicity observation never substitutes for correctness.
+
+## Verification and output
+
+Read existing tests and run relevant checks when authorized and their effects are understood. Keep heavy checks sequential, bounded, one-worker, and without watch mode. A standalone review does not authorize application fixes, installs, migrations, snapshot updates, or live writes. Run mutating test tools only in an appropriate authorized scratch environment; otherwise explain the limitation.
+
+For a standalone implementation review give a verdict of APPROVE, APPROVE WITH CHANGES, or NEEDS CHANGES. A material unresolved criterion requires NEEDS CHANGES. Return one concise report: findings by severity with verified locations and smallest useful fixes, reviewed scope/base, actual validation, and remaining gaps. Use the user's requested format when supplied. Withhold approval when material validation or requirement evidence is missing; do not present an evidence gap as a confirmed bug. No findings means say so, with the checked scope and limits. During authorized implementation, fix findings and review the affected changes before final verification.
