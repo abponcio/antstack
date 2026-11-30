@@ -59,6 +59,7 @@ Impeccable is available by request. For example, “Use Impeccable to critique t
 - **Small fix** — “Correct the booking reference label and verify the rendered text.”
 - **Feature** — “Let staff reschedule a booking. The new date must survive reopening it.”
 - **Review** — “Review whether an older record opens by direct link. Follow the request through to storage.”
+- **Visual plan** — “Walk me through a pickup order.” Follow one order and show when the customer knows it is ready. A small diagram or disposable HTML demo can help when sequence or timing changes the outcome.
 - **Handoff** — “Save the remaining checks and the next authorized step so a fresh chat can resume.”
 - **Approval boundary** — “Review this PR” requests a review. Publishing a reply, changing a ticket and pushing a fix each follow the actual authorization.
 

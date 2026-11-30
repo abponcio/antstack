@@ -1,5 +1,11 @@
 # Antstack release verification
 
+## Visual planning and prototype direction
+
+November 30, 2026. Fresh read-only CLI trials used two fictional briefs. The café plan kept the existing ticket number and Ready control. The first run assumed partial pickup was allowed. After tightening the walkthrough instruction, the same brief produced a question about handing over one sandwich or waiting for both. The trial ended at that decision. For the new family night-sky guide, the model used the supplied field-notebook reference, a dim chart, and a dated sighting entry that the family could check afterward. Both were planning exercises in chat.
+
+The installed workflow matched 37 files and two instruction sections. Three custom planners were retired. In a disposable installation, restoring each planner's manifest caused the drift checker to flag it. All 25 repository tests passed locally.
+
 ## Reviewer benchmark, design routing and handoff pilot
 
 November 30, 2026, Codex CLI `0.171.0-alpha.13.2`. All 25 offline tests passed locally on macOS. The [GitHub Actions history](https://github.com/abponcio/antstack/actions/workflows/verify.yml) records the hosted result for each tested revision.

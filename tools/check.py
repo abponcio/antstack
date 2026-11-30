@@ -20,6 +20,9 @@ SECTIONS = {
 RETIRED = (
     ".agents/skills/developer-style/SKILL.md",
     ".codex/skills/implementation-review/SKILL.md",
+    ".codex/skills/visual-plan/SKILL.md",
+    ".codex/skills/visual-plan-simplified/SKILL.md",
+    ".codex/skills/visual-plan-3d/SKILL.md",
 )
 
 

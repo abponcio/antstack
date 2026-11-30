@@ -48,9 +48,9 @@ Mixed plans are valid: independent fixes can release separately while a dependen
 
 ## Present a concrete plan
 
-Use the smallest presentation that makes the outcome, useful slices, real dependencies, and acceptance checks clear. A concise acceptance note is enough for clear small work. For a requested visual plan or a complex choice that benefits from interaction, use the installed visual-plan skill when available, or the host’s visualization capability; a settled implementation does not require a preview artifact. Do not repeat the plan in several formats.
+Use the smallest presentation that makes the outcome, useful slices, real dependencies, and acceptance checks clear. A concise acceptance note is enough for clear small work. For a visual plan, use the scenario guidance in the engineering workflow. Walk the real journey end to end and highlight the first point where the user would see a different outcome. Include release detail only when it affects the decision. Do not repeat the plan in several formats.
 
-Include the following information in the visual or, when a table is the clearest format, use:
+When comparing releases, keep estimates, dependencies and verification beside the slice they affect. A table can help with several slices.
 
 | Slice | Value or safe background release | Estimated files / scope | Depends on / PR base | Acceptance and checks | Delivery |
 | --- | --- | --- | --- | --- | --- |
