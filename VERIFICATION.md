@@ -1,4 +1,20 @@
-# Local verification
+# Antstack release verification
+
+November 30, 2026. Personal installation on macOS with the bundled Codex CLI and Python 3.14. This release covers the engineering workflow, installation checks, optional skill routing and the Git operation used to capture an accessibility baseline.
+
+| Acceptance criterion | Observed evidence |
+|---|---|
+| Preserve the working checkout when constructing a baseline | Five accessibility exporter tests passed. They cover a clean checkout with a pre-existing stash, dirty index and working files, untracked files, named and HEAD revisions, a Git environment pointing to another repository, invalid destinations and a failed archive extraction. The suite compares ref, index entries, file contents, status and stash IDs. |
+| Detect drift and retire obsolete paths | Four checker tests passed. Live check matched 37 managed files, two named global sections and absence of two retired skills. |
+| Apply routing changes without taking over other settings | Nine routing tests passed. They cover new cache paths, missing optional packages, conflicting settings, external directory links, concurrent appends and concurrent file replacement. An unfamiliar Bencium policy requires manual reconciliation. |
+| Resolve the actual competing routes | Fresh plugin and skill discovery returned disabled for Cowork Review, Debug and Architecture; enabled for the canonical reviewer, incident response and deployment checklist. Bencium remained enabled for explicit invocation and absent from the implicit list. An independent fresh prompt rendered outside the pilot contained the active assumption rule and canonical reviewer. |
+| Separate a testable premise from an unresolved product choice | An independent reviewer ran the repair exercise. The older slip failed with one, two, four and five attempts. The 60th row opened and the 61st failed. The reviewer identified the fixed lookup window and left partner-workshop access to the product owner. The generated fixture repeated the boundary results after packaging. |
+
+All 18 repository tests passed in one sequential run. Independent review found issues in the candidate release, including Git environment leakage and a routing update that could overwrite a concurrent save. The corrected code was retested and approved for macOS.
+
+Earlier validation included a native compaction exercise and a real application store test that failed when a collection lookup replaced a direct record lookup. Those were separate runs. This release tested the Git baseline operation and host skill discovery. An end-to-end browser scan with AccessLint, native Windows operation, automatic monitoring and a guarantee of future model behavior are outside that evidence.
+
+# Historical installation pilot
 
 24 November 2026. ChatGPT desktop 26.1117.41037, bundled Codex CLI 0.171.0-alpha.13. The pilot used fictional data in two disposable Git repositories and one loopback preview. No production application, deployment or customer account was part of the exercise.
 

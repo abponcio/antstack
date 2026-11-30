@@ -2,4 +2,4 @@
 
 This project maintains the personal Codex lead instructions, specialist role profiles and reusable skills. Read README.md for source-to-install mappings and VERIFICATION.md for current evidence.
 
-Treat roles/, skills/ and templates/ as reviewable sources. Pilot changes before promoting them. Compare installed copies and preserve intervening user edits. Scope approval for global behavior separately from project edits. Keep any fictional test data in a disposable project-local scratch folder.
+Treat roles/, skills/, codex-skills/, templates/, routing.json and tools/ as reviewable sources. Pilot changes before promoting them. Compare installed copies and preserve intervening user edits. Scope approval for global behavior separately from project edits. Keep any fictional test data in a disposable project-local scratch folder.

@@ -20,6 +20,7 @@ Use one complete review with correctness, specification, standards, and simplici
 Trace affected callers, contracts, state, persistence, and consumers. Check:
 
 - Each acceptance criterion and important failure path, including incorrect assumptions and missing behavior.
+- Identify the premise that the verdict depends on. Verify it where the behavior is owned, preferably with an observation that could falsify it. Report a missing material check as an evidence gap. A product preference with two plausible outcomes needs the user’s decision.
 - Real regressions, duplicate actions, partial failures, retries, races, invalid/empty values, and existing-data compatibility where relevant.
 - Permissions, trust boundaries, validation, secrets, transaction safety, and data integrity.
 - At a changed data boundary, trace the real entry point through the request and server lookup to persistence. Compare the requested scope with the data read, transferred and returned. Check where permissions, filters and limits apply, and what grows with the dataset. A small response can hide unbounded server work.

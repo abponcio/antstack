@@ -1,52 +1,55 @@
-# Personal Codex engineering workflow
+# antstack
 
-Describe the behavior you need and open Codex in the owning checkout. The lead handles small tasks directly. On a substantial change it selects specialists, assigns files, schedules verification and returns one result. You own material business, design, cost and architecture decisions. When Codex asks a question, the task and its delegates pause.
+Antstack maintains my personal Codex engineering workflow. Describe the change in ordinary language from the owning checkout. The lead traces the real caller, decides what evidence would distinguish a correct design from a shortcut, implements a complete slice and verifies it through the user’s entry point. A small fix can use one acceptance note. A consequential change gets an independent review and the appropriate runtime check.
 
-| What to do | Example |
-| --- | --- |
-| Start a small fix | “Correct the booking reference label and verify it.” |
-| Start a feature | “Let dispatch reschedule a test booking. The new date must still be there when I reopen it.” |
-| Save unfinished work | “Save a handoff for booking rescheduling.” |
-| Resume in a new chat | “Resume booking rescheduling from this workspace’s handoff and verify the current checkout.” |
-| Close the work | “Finish the agreed checks and close the handoff.” |
-| Improve a recurring problem | “Review these two examples and propose where the rule belongs.” A lasting change requires approval. |
+If a proposed fix depends on a guess, find an observation that could disprove it. After two failed fixes that share a premise, test that premise before trying another patch. When the missing fact is a product decision, the user decides. The [repair example](cases/assumptions.md) exercises both cases.
 
-## Files and ownership
+The assumption checks draw on pstack’s [Attack the Premise](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/principle-attack-the-premise/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/blast-radius/SKILL.md).
 
-| Location in this project | Active location or use |
-| --- | --- |
-| `roles/*.toml` | Nine personal profiles copied to `~/.codex/agents/`. The filename matches the native role name. |
-| `skills/<name>/SKILL.md` | Three personal skills copied to `~/.agents/skills/<name>/SKILL.md`. |
-| `templates/lead-agent.md` | The Lead engineering agent section of `~/.codex/AGENTS.md`. The laptop rule also permits explicitly assigned specialist edits. |
-| `templates/workspace.md`, `templates/repository.md` | Starting points for a new organization or repo. Merge only verified, relevant guidance. Existing product and design guides stay with their owners. |
-| `VERIFICATION.md` | What the installation actually demonstrated, including client differences and remaining limits. |
+## Where changes belong
 
-## Choosing the work
+| Source in this repository | Installed location or purpose |
+|---|---|
+| [Engineering workflow](templates/engineering-workflow.md) and [lead instructions](templates/lead-agent.md) | Two named sections of `~/.codex/AGENTS.md`. Other personal instructions have their own owners. |
+| [Role profiles](roles) | `~/.codex/agents/<role>.toml`. The lead assigns files and schedules one verification job at a time. |
+| [Codex skills](codex-skills) | Same relative paths under `~/.codex/skills/`. Includes the canonical reviewer, TDD, planning, implementation and codebase design. |
+| [Shared personal skills](skills) | Same relative paths under `~/.agents/skills/`. Includes UAT, handover, PR scope, and the accessibility baseline exporter. |
+| [Routing policy](routing.json) | Three overlapping Cowork skills are suppressed by installed manifest path. Bencium design is explicitly invoked. Other capabilities remain with their providers. |
+| [Workspace](templates/workspace.md) and [repository](templates/repository.md) templates | Starting points for a new project. Actual product decisions and release runbooks belong in that project. |
 
-| Work | Start with | Evidence to close |
-| --- | --- | --- |
-| Feature or cross-repository change | Existing stage skills, Efficient Task Slicer and the relevant product registry. Architect traces contracts. Software Engineer owns named files. | Each affected caller works through its entry point. Each release has a verified dependency order. |
-| Discovery or architecture | Researcher checks current sources. Architect records material choices with the relevant project. | Source-backed answer or approved decision and a way to verify it. |
-| Bug, review or functional QA | Existing debugging skill, canonical code review and QA Engineer. Lead schedules the checks. | Reproduction, fix and focused regression evidence, plus relevant final suite results. |
-| UI discovery, design system or UX consistency | UI/UX Designer uses the owning design guide and ux-consistency. UX Developer implements the agreed scope. | Independently inspected rendered states, responsive layout, keyboard and pointer behavior. |
-| Business acceptance | Independent UAT Tester uses acceptance-testing on an authorized target. | PASS, FAIL or BLOCKED per criterion. The same failed journey is exercised after repair. Required human sign-off is tracked separately. |
-| Migration, infrastructure or incident | Architect or DevOps Engineer uses the owning repository runbook and existing incident or deploy skills. Check old and new callers, data validation, rollout order and recovery. | Scope-specific checks and actual authorization for any external mutation. |
-| Release | Current project release runbook or deployment checklist. | Authorized target and version, observed outcome and recovery path. |
-| Handover or process improvement | session-handover and the current questions/authorization rules. | Verified resume state, or a specific improvement approved for its owning scope. |
+## Maintain and verify
 
-## Installing on another local account
+Antstack expects the account or workspace to supply its own user-authorization, resource, repository and release rules. Keep existing rules when adopting the two sections. Visual planning and product-specific integrations are optional.
 
-1. Inspect that account’s existing personal instructions, role names and skill directories. Preserve its local policies and approvals. Use project-scoped `.codex/agents/` and `.agents/skills/` for the pilot.
-2. Parse the role files as TOML and run Codex’s skill validator on each skill folder. Use a fresh session in the pilot to check what the installed client actually discovers. A named child returning an observation from its private instructions distinguishes native dispatch from a generic role assignment.
-3. After approval, copy each reviewed TOML and skill to the personal locations above. Resolve existing destinations individually. Merge the lead section and the agreed file-ownership rule into the personal AGENTS.md. Keep the prior text or a reversible patch for that account.
-4. Start a fresh session outside the pilot. Check instruction inheritance, role and skill discovery, and a realistic handoff or acceptance journey. The activation patch in this project is specific to the original machine.
+1. Start with the owning source and the installed copy. Preserve any local edits. Add a regression case when the failure could recur.
+2. Pilot the change in a disposable directory. Run the tests sequentially with Python 3.12 or later and Git available. The routing writer uses POSIX file locks and is verified on macOS.
 
-## Maintenance and rollback
+   ```sh
+   mkdir -p .scratch/tests
+   TMPDIR="$PWD/.scratch/tests" python3 -B -m unittest discover -s tests -v
+   python3 tools/check.py --home /path/to/pilot-home
+   python3 tools/routing.py --home /path/to/pilot-home
+   ```
 
-The source files here and the installed files are separate copies. Edit the source, pilot the affected behavior, compare with the installed copy, and apply the reviewed change. A locally modified destination needs a merge. A new chat picks up the new instructions. Verify discovery from a checkout outside this workflow project. If the client trims its skill list, the global lead instructions give the on-disk location.
+3. Promote authorized files to their mapped destinations. Merge only the two named global sections and preserve the rest of the file. A missing optional package needs no installation. Review the routing plan before applying it.
 
-For local agent selection, use a named profile when the client exposes one. If it offers only generic delegation, assign the corresponding installed TOML brief explicitly. A child uses the parent's permissions. Exclusive file assignments and independent review are working agreements. The lead schedules heavy checks under the existing laptop limits.
+   ```sh
+   python3 tools/check.py
+   python3 tools/routing.py
+   python3 tools/routing.py --apply
+   ```
 
-For rollback, compare installed role and skill files with their maintained sources or the activation receipt. Remove only the copies that this installation owns, preserving intervening edits. Revert the two specific changes to the personal instructions using the recorded patch. Review its reverse application against the current file first. Other Codex settings have independent owners.
+4. Recheck both tools and open a fresh Codex process to verify effective skill discovery and prompt visibility. A plugin update can introduce a new cache path. The routing checker reports pending paths, and `--apply` reconciles them. Rerun the [behavioral case](cases/assumptions.md) after meaningful changes to the workflow or host.
+5. Commit the reviewed sources and record the version and evidence. Use a trusted commit or reviewed diff as the source for drift checks. Reverting a source change and promoting the reviewed previous version restores its behavior. For routing, revert only the affected Antstack-owned entries after comparing live settings.
 
-[Subagent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Skill discovery](https://learn.chatgpt.com/docs/build-skills)
+The two checkers are read-only by default. They can detect divergence when run. Neither is a scheduled monitor. An installation matching its source can still make a poor engineering decision, which is why the behavioral cases are separate.
+
+## Using the stack
+
+- **Small fix** — “Correct the booking reference label and verify the rendered text.”
+- **Feature** — “Let staff reschedule a booking. The new date must survive reopening it.”
+- **Review** — “Review whether an older record opens by direct link. Follow the request through to storage.”
+- **Handoff** — “Save the remaining checks and the next authorized step so a fresh chat can resume.”
+- **Approval boundary** — “Review this PR” requests a review. Publishing a reply, changing a ticket and pushing a fix each follow the actual authorization.
+
+See [verification evidence](VERIFICATION.md) for what was exercised and its limits. The original local activation receipt and machine-specific patch stay outside Git.

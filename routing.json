@@ -1,0 +1,10 @@
+{
+  "disabled_plugins_skills": [
+    {"plugin_id": "engineering@claude-cowork", "skill": "code-review"},
+    {"plugin_id": "engineering@claude-cowork", "skill": "debug"},
+    {"plugin_id": "engineering@claude-cowork", "skill": "architecture"}
+  ],
+  "explicit_only": [
+    ".agents/skills/bencium-innovative-ux-designer/skills/bencium-innovative-ux-designer"
+  ]
+}
