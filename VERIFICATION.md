@@ -1,5 +1,13 @@
 # Antstack release verification
 
+## Pushback and reversible decisions
+
+December 1, 2026. Two fictional decisions exercised the candidate lead instructions in fresh read-only Codex CLI sessions. In the repair case, Codex ran the lookup with one, two, four and five attempts. Each attempt missed the older slip because it was 62nd in a 60-record window. Codex challenged the proposed retry, recommended a workshop-scoped lookup and left partner access to the user. An initial run lacked fixture access and was excluded from that result.
+
+For an editable guide heading, the live button and all three operators used “Reopen repair.” A request for the final heading elicited the heading alone. With an open-ended request, Codex chose the same wording and said to revisit it if the button label changed or operators struggled to find the section.
+
+After installation, the drift and routing checks passed. Fresh CLI prompts loaded the complete instructions both inside Antstack and outside a project. All 31 offline tests passed.
+
 ## Laptop test command, PR readiness and prompt delivery
 
 November 30, 2026. A local Vitest 2.1.1 checkout using Node 18.18.0 ran the laptop command from its effective project override with a single test-file argument. All three tests passed with one worker and a 1,536 MiB Node heap limit. Sampled peak RSS for the process group was 434 MiB. This exercised the command on one file. Vite also reported unrelated tsconfig warnings from existing scratch checkouts.
