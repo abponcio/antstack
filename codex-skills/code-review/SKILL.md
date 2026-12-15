@@ -5,7 +5,7 @@ description: Review task-owned committed and working-tree changes for requiremen
 
 # Code Review
 
-Use one complete review with correctness, specification, standards, and simplicity lenses. Independent reviewers are optional when justified by risk, requested by the user, and permitted by the active delegation policy; they are not a prerequisite. The primary agent owns the sequential heavy-verification queue.
+Use one complete review with correctness, specification, standards, and simplicity lenses. Follow the lead's delegation rules for independent review of substantial work. Handle small changes directly. The primary agent owns the sequential heavy-verification queue.
 
 ## Establish the complete scope
 
@@ -27,7 +27,7 @@ Trace affected callers, contracts, state, persistence, and consumers. Check:
 - Challenge the plausible shortcut. For example, for a detail link, start cold with a valid record outside the current list page and inspect the request and lookup. For a state change, reload and inspect the persisted result. Pick the case that actually distinguishes the implementations.
 - Material performance effects at the expected load. Distinguish a source finding from a measured runtime cost.
 - Meaningful tests of observable behavior and concrete missing coverage.
-- Repository standards, maintainable responsibility boundaries, and unnecessary code, duplication, or abstraction. Style preferences are not defects.
+- Repository standards, maintainable responsibility boundaries, and unnecessary code, duplication, or abstraction. For consequential designs, check the original outcome against the implementation. Flag workarounds that conceal a simpler complete fix and assumptions promoted to requirements without evidence. Style preferences are not defects.
 - For UI changes, directly assess relevant accessibility, clarity, interactions, and responsive behavior; preserve branding and existing components.
 
 Prefer the clearest complete design that meets the contract and the expected workload. Judge reuse by its behavior and cost at the caller and data owner. Engineering or domain skills can supply relevant coverage, but do not automatically run several equivalent reviews or repeat their output.

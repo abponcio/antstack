@@ -7,7 +7,7 @@ description: Clarify ambiguous goals, behavior, tradeoffs, and acceptance criter
 
 Inspect relevant code and existing decisions before asking anything. Look up discoverable facts yourself using available tools; this skill does not require delegation.
 
-Ask only questions whose answers change scope, observable behavior, public interfaces, risk, or acceptance. Give a recommendation and its reason. Group independent questions in a small round; defer questions that depend on unanswered ones. Use the available question-input tool for clear alternatives.
+Separate the user's problem from suggested fixes. When the intended outcome is unclear, ask one question about what should happen in practice. Explain the difference without steering the answer or inventing thresholds. When the goal is clear, recommend an approach with its tradeoff. Ask only if a consequential choice remains with the user. Use the available question-input tool for clear alternatives.
 
 Once any question is asked, pause all task progress until the user answers, cancels, defers, or explicitly permits work while responding. Preserve partial answers and keep unanswered inputs open. Silence and timeouts are not consent.
 

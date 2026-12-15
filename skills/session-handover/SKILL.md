@@ -9,7 +9,7 @@ description: Save, resume or close substantial unfinished work using a scoped lo
 
 Write enough for a reader who has never seen the conversation:
 
-- Objective, acceptance criteria, scope and authorization. Distinguish confirmed decisions, superseded assumptions, pending choices and blockers.
+- Objective, acceptance criteria, scope and authorization. For material choices record what was agreed, its scope, evidence and any condition for revisiting it. Distinguish pending proposals, superseded assumptions and blockers. Never carry a tentative idea forward as approval or a standing preference.
 - Exact worktree and branch for each affected repository, starting revision when known, relevant changed files, and implementation status. Point to the owning design or spec when needed.
 - Checks actually run and their results. Include open code, design, QA and UAT findings, subsequent fixes, retests and unverified criteria.
 - Next authorized action and its dependencies. If user input is outstanding, preserve the exact decision and pause. Include a short restart sentence and the note's path when handing over.

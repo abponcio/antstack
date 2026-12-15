@@ -14,6 +14,7 @@ DIRECTORY = Path("/fictional/checkout")
 GLOBAL = "# Personal rules\nRun one job at a time.\nCheck the evidence."
 PROJECT = "# Local rules\nRun one worker.\nKeep artifacts local."
 ROLES = {
+    "architect": "Independently evaluate designs.",
     "code_reviewer": "Review the complete change.",
     "ui_ux_designer": "Define interaction criteria.",
     "ux_developer": "Implement the design.",
@@ -113,6 +114,9 @@ class PromptDeliveryTests(unittest.TestCase):
         part["text"] = part["text"].replace("- `r1`", "- `r1` = `/other`\n- `r1`")
         with self.assertRaisesRegex(ValueError, "ambiguous skill root"):
             self.verify(payload)
+
+    def test_delivery_includes_the_independent_architect(self):
+        self.assertIn("architect", check_prompt.REQUIRED_ROLES)
 
     def test_required_profiles_must_be_unique_and_match_their_descriptions(self):
         for name, description in ROLES.items():

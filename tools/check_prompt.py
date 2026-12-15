@@ -15,7 +15,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_SEPARATOR = "\n--- project-doc ---\n"
 REQUIRED_SKILLS = ("autopilot", "ux-consistency", "acceptance-testing")
-REQUIRED_ROLES = ("code_reviewer", "ui_ux_designer", "ux_developer", "uat_tester")
+REQUIRED_ROLES = ("architect", "code_reviewer", "ui_ux_designer", "ux_developer", "uat_tester")
 
 
 def normalized(text):

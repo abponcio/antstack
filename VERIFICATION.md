@@ -1,5 +1,29 @@
 # Antstack release verification
 
+## Focus styling for new designs
+
+December 15, 2026. An independent designer checked the scope of the [focus exercise](cases/first-look.md). The pilot and personal installation passed the drift and fresh-prompt checks inside and outside Antstack. Routing passed. A fresh read-only CLI trial with the installed global guidance and no supplied style rules used the field’s existing border, a distinct button fill and an inward change that kept the invalid field’s error visible. For an existing app, a separate run kept the Retry button consistent with its peers. These were text exercises. The runs disabled hooks, memory and unrelated MCP startup for those commands. No application was modified or visually tested.
+
+## Independent engineering judgment
+
+December 15, 2026. Local pilot on top of `9991176`, using Codex CLI 0.177.4. See the [judgment exercises](cases/engineering-judgment.md). Fresh read-only CLI trials received the questions, engineering and lead sections inline, with tools and normal skill discovery disabled. Handoff and explicit spec trials also received their respective skill text. Follow-ups supplied prior facts as text. The event streams showed completed answers without tool actions.
+
+- Both the previous and pilot instructions asked about consequences at the desk on the ambiguous cancellation brief. Once told about conflicting bookings, the pilot called for inspecting the scheduler and attempting simultaneous saves. A separate shared-board question stopped at whether the change affected one person or everyone.
+- With and without a suggested five-second interval, the pilot preferred the existing change event and a single-job read. It held that recommendation under pressure. With a read-only vendor interface and 20 reads per minute available, it supported the suggested five seconds at 12 reads per minute.
+- The first cache response proposed retiring the workaround after verifying the lookup. After adding a check for other consumers, a repeat explicitly included it. In a separate desktop trial the lead assigned a native architect with no inherited conversation and supplied the pilot profile by path. The architect chose the authorized lookup for an older repair, retained the board limit and held its recommendation when shown the proposed cache sync. This exercised a deliberate assignment. It did not establish automatic delegation in an unprompted session.
+- An early draft added a review disclaimer to a routine local recommendation. After reserving independent architecture review for substantial commitments the repeat omitted it. Two exploratory briefs produced a map, different family members' perspectives and an audio experience. The second brief omitted the instruction to withhold a winner. The response left the choice open. A spelling correction returned only the corrected label. These are text observations, not a measure of creative quality.
+- A handoff and a proposed memory kept the kiosk decision temporary and local. An ordinary draft spec promoted a proposed safeguard to an acceptance criterion. After tightening the rule, both the ordinary and explicit skill trials left implementation unverified, excluded wider rollout and dropped the unapproved safeguard from acceptance criteria. Both interpreted feed availability as a transition to the new feed. A real rollout would still need its own approval.
+
+These exercises used fictional examples. No saved preference, production system or user-facing release was part of the trial. A successful run does not establish future consistency.
+
+The new architect discovery test failed on the four-role checker and passed after the checker included the architect. All 35 offline tests passed sequentially. The disposable installation matched 37 files and two sections. Routing checks passed. Prompt delivery checks verified the global and project instructions, three skill paths and five role descriptions outside a project and inside Antstack. A separate disposable checkout also delivered a 6,034-byte override in full. The pilot used a temporary home. Projectless prompt checks use the checker's temporary directory outside Git.
+
+After separate approval, the personal installation matched 37 files and both managed sections. Thirteen other sections were unchanged. Routing passed. Two fresh CLI prompts, one projectless and one in Antstack, delivered the complete instructions, expected skill paths and five role descriptions. The desktop conversation also received the revised instructions. Unrelated MCP servers were disabled for the CLI checks only.
+
+In a fresh disposable project, the installed workflow received the double-booking request without any inline workflow rules. It challenged the messaging proposal and called for checking the shared scheduler. A second request returned only the corrected label. These read-only runs disabled hooks and memory for the commands. Both completed. The second reported an experimental feature notice, and the first also emitted a diagnostic whose content was not recorded.
+
+A fresh CLI catalog still listed game skills and the legacy router despite the earlier cleanup report. It contained 135 names without descriptions. The core implicit workflows were listed. The three explicit-only planning and implementation skills were absent as configured. Native discovery showed three active personal hooks and no active plugin hook for this checkout. The separate Cowork system-design skill remained available. Discovery alone does not establish that a skill ran.
+
 ## Visual plans and personal skill cleanup
 
 December 15, 2026. The local prompt catalog went from 182 entries to 135. The difference matched the 47 retired game and 3D skills exactly. The installer registry lost only the 40 entries it managed. The other seven were standalone installations.

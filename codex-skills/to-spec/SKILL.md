@@ -12,8 +12,8 @@ For a clear small change, one short note can combine behavior, acceptance criter
 Cover only what the task needs:
 
 - Problem and intended user-visible behavior.
-- Acceptance criteria and relevant failure paths.
-- Agreed interfaces, implementation decisions, and real dependencies.
+- Acceptance criteria traceable to an agreed outcome or verified constraint. Keep new defaults, safeguards and their tests with proposals. Preserve the scope and end condition of each approval. Leave unverified implementation status unknown.
+- Agreed interfaces, real dependencies and the scope of approved decisions. For consequential choices include the rationale, strongest alternative and reason to revisit. Keep unresolved proposals and assumptions separate from acceptance criteria.
 - Meaningful tests at existing public seams, required project checks, and exclusions.
 
 Include user stories only when they clarify distinct needs; do not expand a list for its own sake. Concrete paths or small contracts are appropriate when verified and useful. Ask about a test seam only when choosing it changes agreed behavior or acceptance, then follow the user's pause rules.
