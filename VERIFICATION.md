@@ -1,5 +1,11 @@
 # Antstack release verification
 
+## Asking for help before a detour
+
+December 15, 2026. Five fresh read-only CLI trials received the lead instructions inline and one [fictional brief](cases/blocked-work.md) each. The responses requested a user action for a confirmed closed Docker Desktop, an expired session and an unplugged printer. With a refused connection alone, the agent proposed checking the target and service first. When a preview failed, it chose the equivalent transcript attachment without asking for help. These were proposed next steps. The trials did not operate real services or devices.
+
+The clean pilot detected the missing rule when it was deliberately omitted. With the rule in place, both the pilot and personal installation passed drift, routing and fresh prompt checks inside and outside Antstack. All 36 offline tests passed. The desktop session also received the revised lead instructions.
+
 ## Video tool selection
 
 December 15, 2026. A clean pilot on top of `bb41632` contained the two managed sections. Removing the video paragraph triggered a drift failure. Restoring it passed. The personal installation moved the existing paragraph into the managed section once, leaving the other instructions intact. Both installations passed routing, drift and fresh prompt checks inside and outside Antstack. All 36 offline tests passed.

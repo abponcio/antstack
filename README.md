@@ -8,6 +8,14 @@ If a proposed fix depends on a guess, find an observation that could disprove it
 
 The assumption checks draw on pstack’s [Attack the Premise](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/principle-attack-the-premise/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/blast-radius/SKILL.md).
 
+## When a task gets stuck
+
+The lead checks the likely cause and handles routine fixes. If a quick action from you would save a long detour or preserve the evidence you need, expect a specific request before work continues.
+
+> The database test cannot start. Docker Desktop is closed and only you can launch it here. Could you open it and tell me when it’s ready? I’ll check the database connection and rerun the original test.
+
+The [examples](cases/blocked-work.md) cover missing access, disconnected equipment and cases where the agent should proceed independently.
+
 ## What proves the change works?
 
 Name a success, a realistic forbidden effect and a nearby behavior at risk. Use the cheapest check that can actually catch each failure. A date rule can often be settled with unit tests. A successful reschedule needs a fresh read from the owner. For a browser journey, record the change and a short smoke test locally, then pair the footage with the observed result. Use one run for both when practical. Keep the full logs local. Ask the runner for counts and return brief observations with evidence references. Inspect the relevant failure or uncertain result before drawing a conclusion. Keep recordings out of Git. Uploading or posting requires separate authorization.
