@@ -1,16 +1,26 @@
 ---
 name: ux-consistency
-description: Plan and review UI against the product brief, applicable design system and rendered interaction states.
+description: Design and review UI, visual plans and HTML reports for clarity, consistency and accessible interaction.
 ---
 
 # UX consistency
 
-For an existing product, start with the user journey, the owning design guide or supplied reference, and a working screen that serves a similar purpose. Identify the shared components, tokens, layout and feedback patterns that the change can reuse. Capture the relevant baseline when a screenshot will help settle a design choice. For projects without a guide, use the application's observed patterns and record any agreed convention with its owner.
+For a visual plan or HTML explanation, start with the change itself. Can someone follow it from the picture and short labels alone? Put the result beside the object. Cut narration that restates it. Keep decisions, material caveats and accessible text. Make supporting evidence optional. Check grouping and readability at the viewing size. For interactive HTML, check the controls and states below too.
 
-For a new concept, use the intended audience, content, setting and references to choose a direction. State one observable consequence, such as whether someone can read an order number from the pickup counter. Choose composition, type, imagery and motion to suit that use. The brief and intended interaction serve as the review baseline until a screen exists.
+Start with the person's goal and where they work. Inspect the owning guide, supplied references and a comparable working screen when available. Use the product's components, tokens and interaction patterns. Without a guide, use observed conventions and record agreed changes with their owner. Capture a baseline if it will settle a choice.
 
-Before a substantial change, have the designer give the implementer observable acceptance criteria. Identify the relevant reference or brief, the controls, the expected keyboard and pointer behavior, and the relevant loading, empty, error, disabled or success states. Surface departures that change the user's experience before implementation.
+For a new concept, take the composition, typography, imagery and movement from the audience, content and references. Preserve the distinctive details. Use the brief as the baseline until a screen exists.
 
-After implementation, inspect the rendered journey with realistic, safe data. Check supported widths where the layout changes, visible focus, readable values and touch targets. Exercise the states identified above. Compare with the baseline and record concrete differences, their user impact and the screen or action that reproduces them. Coordinate use of the existing preview and browser with the lead.
+## Before building
 
-For substantial UI changes, a designer independent of implementation reviews the result. Give the lead the environment, observed criteria, blocking differences and any unverified device or state. After a fix, repeat the affected interaction. Hand business outcomes to independent acceptance testing.
+Walk through the next decision. Match how an equivalent control opens and dismisses. If a field normally opens an anchored menu, skip the extra dialog. Give a familiar close icon an accessible name. Label ambiguous or consequential actions visibly and separate them from dismissal. Closing a sheet and cancelling a booking have different effects. Keep short field labels, necessary constraints and units. Use the team's terms. Remove repeated guidance and duplicate actions unless they serve distinct needs.
+
+For a substantial change, give the implementer observable criteria. Name the comparable controls, shared sizes and spacing, interaction and relevant states. Surface consequential departures before building. For a new design, choose a small repeatable scale that fits the content.
+
+## On the rendered screen
+
+- Before interacting, identify the current state, the next action, what it affects and the result you expect. If that takes a tooltip, tutorial or guess, revise the hierarchy, control or wording. Check that the actual result matches.
+- Compare peers side by side at wide and narrow widths, including where the layout changes. Check heights, icon size and stroke, baselines, padding and shared edges against the reference. Keep a label nearer its field than the next group. Measure suspect differences and fix the shared cause. Preserve deliberate emphasis.
+- Exercise realistic content, keyboard, pointer, visible focus and touch targets. Check relevant loading, empty, disabled, error and success states. On failure, preserve work, selection and position. Put feedback and recovery where the action failed. For example, keep retry where “Load more” was. Check meaningful transitions with reduced motion too.
+
+Use the lead's preview and browser lane. For substantial UI, an independent designer records the viewport, state, observed difference, user impact and anything unverified. Repeat affected checks after fixes. Leave the unassisted journey to independent acceptance testing.

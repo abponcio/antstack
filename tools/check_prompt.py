@@ -14,6 +14,8 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT_SEPARATOR = "\n--- project-doc ---\n"
+REQUIRED_SKILLS = ("autopilot", "ux-consistency", "acceptance-testing")
+REQUIRED_ROLES = ("code_reviewer", "ui_ux_designer", "ux_developer", "uat_tester")
 
 
 def normalized(text):
@@ -44,7 +46,7 @@ def messages(payload, role, prefix):
     ]
 
 
-def verify(payload, directory, global_rules, project_rules, rule_snippet, role):
+def verify(payload, directory, global_rules, project_rules, rule_snippet, roles):
     headers = messages(payload, "user", "# AGENTS.md instructions")
     title = "# AGENTS.md instructions"
     if project_rules is not None:
@@ -74,18 +76,25 @@ def verify(payload, directory, global_rules, project_rules, rule_snippet, role):
     if len(catalogs) != 1 or not catalogs[0].rstrip().endswith("</skills_instructions>"):
         raise ValueError("Missing or incomplete skill catalog")
     roots_text, marker, entries = catalogs[0].partition("### Available skills\n")
-    match = re.findall(r"^- autopilot: [^\n]*\(file: ([^\n)]+)\)$", entries, re.MULTILINE)
-    if not marker or len(match) != 1:
-        raise ValueError("Autopilot missing or ambiguous in the skill catalog")
-    roots = dict(re.findall(r"^- `([^`]+)` = `([^`]+)`$", roots_text, re.MULTILINE))
-    location = Path(match[0])
-    if not location.is_absolute():
-        alias, *relative = location.parts
-        if alias not in roots:
-            raise ValueError("Unrecognized skill location in the catalog")
-        location = Path(roots[alias]).joinpath(*relative)
-    if location != Path.home() / ".agents/skills/autopilot/SKILL.md":
-        raise ValueError("Autopilot resolves to another skill source")
+    if not marker:
+        raise ValueError("Missing available skills section")
+    roots = re.findall(r"^- `([^`]+)` = `([^`]+)`$", roots_text, re.MULTILINE)
+    for name in REQUIRED_SKILLS:
+        lines = [line for line in entries.splitlines() if line.startswith(f"- {name}:")]
+        if len(lines) != 1:
+            raise ValueError(f"{name} missing or ambiguous in the skill catalog")
+        match = re.search(r"\(file: ([^)]+)\)$", lines[0])
+        if not match:
+            raise ValueError(f"Unrecognized location for {name} in the skill catalog")
+        location = Path(match[1])
+        if not location.is_absolute():
+            alias, *relative = location.parts
+            paths = [path for key, path in roots if key == alias]
+            if len(paths) != 1:
+                raise ValueError(f"Missing or ambiguous skill root for {name}")
+            location = Path(paths[0]).joinpath(*relative)
+        if location != Path.home() / ".agents/skills" / name / "SKILL.md":
+            raise ValueError(f"{name} resolves to another skill source")
 
     descriptions = [
         tool["parameters"]["properties"]["agent_type"].get("description", "")
@@ -93,9 +102,15 @@ def verify(payload, directory, global_rules, project_rules, rule_snippet, role):
         for group in item.get("tools", []) if group.get("name") == "collaboration"
         for tool in group.get("tools", []) if tool.get("name") == "spawn_agent"
     ]
-    role_entry = f'{role["name"]}: {{\n{role["description"]}\n}}'
-    if len(descriptions) != 1 or f"\n{role_entry}\n" not in f"\n{descriptions[0]}\n":
-        raise ValueError("Expected reviewer profile missing from the native spawn_agent role catalog")
+    if len(descriptions) != 1:
+        raise ValueError("Missing or ambiguous native spawn_agent role catalog")
+    catalog = descriptions[0]
+    for name in REQUIRED_ROLES:
+        header = f"{name}: {{"
+        if catalog.splitlines().count(header) != 1:
+            raise ValueError(f"{name} missing or ambiguous in the native role catalog")
+        if f"\n{header}\n{roles[name]}\n}}\n" not in f"\n{catalog}\n":
+            raise ValueError(f"{name} description differs from its source")
 
 
 def read_rules(path):
@@ -127,15 +142,20 @@ def main():
         project_file = effective_project_file(project)
         project_rules = read_rules(project_file)
         snippet = read_rules(args.project_rule_file.expanduser()) if args.project_rule_file else None
-        role = tomllib.loads((ROOT / "roles/code_reviewer.toml").read_text())
+        roles = {}
+        for name in REQUIRED_ROLES:
+            profile = tomllib.loads((ROOT / "roles" / f"{name}.toml").read_text())
+            if profile["name"] != name:
+                raise ValueError(f"Unexpected profile name in {name}.toml")
+            roles[name] = profile["description"]
         with tempfile.TemporaryDirectory(prefix="antstack-prompt-") as temporary:
             outside = Path(temporary).resolve()
             if any((parent / ".git").exists() for parent in outside.parents):
                 raise ValueError("Use a TMPDIR outside Git checkouts for the projectless inspection")
-            verify(render(outside), outside, global_rules, None, None, role)
-        print("Projectless CLI prompt loaded global instructions, Autopilot and the reviewer profile.")
-        verify(render(project), project, global_rules, project_rules, snippet, role)
-        print(f"Project CLI prompt loaded global instructions, {project_file.name}, Autopilot and the reviewer profile.")
+            verify(render(outside), outside, global_rules, None, None, roles)
+        print("Projectless CLI prompt loaded global instructions and required skills and roles.")
+        verify(render(project), project, global_rules, project_rules, snippet, roles)
+        print(f"Project CLI prompt loaded global instructions, {project_file.name} and required skills and roles.")
         if snippet is not None:
             print("The delivered project rule matches the supplied source.")
     except (ValueError, OSError, subprocess.TimeoutExpired, KeyError, TypeError, AttributeError) as error:

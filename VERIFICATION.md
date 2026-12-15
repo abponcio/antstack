@@ -1,5 +1,25 @@
 # Antstack release verification
 
+## Visual plans and personal skill cleanup
+
+December 15, 2026. The local prompt catalog went from 182 entries to 135. The difference matched the 47 retired game and 3D skills exactly. The installer registry lost only the 40 entries it managed. The other seven were standalone installations.
+
+One of two fresh CLI runs before removal reported dropping descriptions and 35 skills. After removal, all three fresh runs listed Visualize and Visual Explainer without a skill-budget warning. The warning was intermittent, so these results cover the sampled sessions. The installed instructions and roles passed the fresh-prompt check inside and outside Antstack with unrelated MCP startup disabled for the check.
+
+The revised HTML example keeps sources behind a disclosure. Comparison, retry, reset and keyboard access to the evidence passed in Chromium at 320, 390, 673 and 1280 px. The review included normal and reduced motion.
+
+## Design clarity and skill discovery
+
+December 15, 2026. Local changes on top of `b755544`, including the existing uncommitted UX and instruction edits. All 34 offline tests passed sequentially. The pilot and personal installation matched 37 owned files and two sections. Five retired paths remained absent. The routing check passed. I compared the account-specific presentation instructions directly with the pilot.
+
+Fresh Codex CLI 0.177.4 prompts inside Antstack and outside a project delivered the instructions, three expected skill paths and four role descriptions. An initial prompt inspection hit a conservative local memory guard. The successful checks disabled unrelated MCP servers for those commands only. The checks establish discovery for those entries. Actual usage was checked separately.
+
+- Two sets of read-only trials used the same three briefs with the previous and proposed rules supplied inline. Both versions kept retry beside the failed action. The revised pickup answer also specified matched heights and labels, tighter spacing within the time pair and an unaided task on each screen size. After review, the skill was clarified to preserve selections and position. The repeated trial included both. Both slide outlines placed the conflicting dates beside their owners. Both arithmetic replies gave the correct result briefly.
+- In a fresh run with installed instructions, a gallery brief led the agent to open UX Consistency and Humanizer. It separated closing from permanent deletion, aligned the crop fields with visible units and made publication status persist after animation. The short arithmetic task opened no skills.
+- A normal live CLI run reported that the catalog dropped all descriptions and 35 entries. In a comparison using the same request, omitting 47 game and 3D skills for that command cleared the warning. The agent identified both visualization options in that run. The smaller local debug catalog had already shown them. A subsequent ordinary run still reported truncation and found the enabled bundled Visualize skill through the new account fallback. No plugin settings changed. These observations establish a discovery constraint. They do not measure speed or design quality.
+- In a separate local interactive report, an independent tester chose the actions and the lead relayed them through one Chromium tab. At 1280, 390 and 320 px the simulation supported comparison, recovery and reset. The designer and tester caught a hover contrast defect. Both selected states passed the retest. The final layout also fit at 673 px. Keyboard, pointer, normal and reduced motion were exercised. No physical device, production app or human usability study was part of the exercise.
+- A fresh reviewer repeated the repair case. The 60th record opened, the 61st and 62nd did not, and one, two, four and five attempts missed the same older record. The reviewer preserved the workshop boundary and left partner visibility to the owner.
+
 ## Pushback and reversible decisions
 
 December 1, 2026. Two fictional decisions exercised the candidate lead instructions in fresh read-only Codex CLI sessions. In the repair case, Codex ran the lookup with one, two, four and five attempts. Each attempt missed the older slip because it was 62nd in a 60-record window. Codex challenged the proposed retry, recommended a workshop-scoped lookup and left partner access to the user. An initial run lacked fixture access and was excluded from that result.

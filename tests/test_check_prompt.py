@@ -13,7 +13,12 @@ from tools import check_prompt
 DIRECTORY = Path("/fictional/checkout")
 GLOBAL = "# Personal rules\nRun one job at a time.\nCheck the evidence."
 PROJECT = "# Local rules\nRun one worker.\nKeep artifacts local."
-ROLE = {"name": "code_reviewer", "description": "Review the complete change."}
+ROLES = {
+    "code_reviewer": "Review the complete change.",
+    "ui_ux_designer": "Define interaction criteria.",
+    "ux_developer": "Implement the design.",
+    "uat_tester": "Exercise the journey.",
+}
 
 
 def message(role, text):
@@ -25,15 +30,19 @@ def prompt(project=None):
     if project is not None:
         body += check_prompt.PROJECT_SEPARATOR + project
     title = f"# AGENTS.md instructions for {DIRECTORY}" if project is not None else "# AGENTS.md instructions"
+    catalog = "\n".join(f"{name}: {{\n{description}\n}}" for name, description in ROLES.items())
     return [
         message("user", f"{title}\n\n<INSTRUCTIONS>\n{body}\n</INSTRUCTIONS>"),
         message("developer", "<skills_instructions>\n### Skill roots\n"
                 f"- `r1` = `{Path.home() / '.agents/skills'}`\n### Available skills\n"
-                "- autopilot: Review a PR (file: r1/autopilot/SKILL.md)\n</skills_instructions>"),
+                "- autopilot: Review a PR (file: r1/autopilot/SKILL.md)\n"
+                "- ux-consistency: (file: r1/ux-consistency/SKILL.md)\n"
+                f"- acceptance-testing: (file: {Path.home()}/.agents/skills/acceptance-testing/SKILL.md)\n"
+                "</skills_instructions>"),
         {"type": "additional_tools", "role": "developer", "tools": [
             {"name": "collaboration", "tools": [
                 {"name": "spawn_agent", "parameters": {"properties": {
-                    "agent_type": {"description": "Known roles:\ncode_reviewer: {\nReview the complete change.\n}"}
+                    "agent_type": {"description": "Known roles:\n" + catalog}
                 }}}
             ]}
         ]},
@@ -43,7 +52,7 @@ def prompt(project=None):
 
 class PromptDeliveryTests(unittest.TestCase):
     def verify(self, payload, project=None, snippet=None):
-        check_prompt.verify(payload, DIRECTORY, GLOBAL, project, snippet, ROLE)
+        check_prompt.verify(payload, DIRECTORY, GLOBAL, project, snippet, ROLES)
 
     def test_both_contexts_and_portable_newlines(self):
         self.verify(prompt())
@@ -85,11 +94,38 @@ class PromptDeliveryTests(unittest.TestCase):
             del payload[index]
             with self.subTest(index=index), self.assertRaises(ValueError):
                 self.verify(payload)
+
+    def test_required_skills_must_have_one_personal_source(self):
+        for name in ("autopilot", "ux-consistency", "acceptance-testing"):
+            payload = prompt()
+            part = payload[1]["content"][0]
+            original = part["text"]
+            line = next(line for line in original.splitlines() if line.startswith(f"- {name}:"))
+            wrong = line.replace(f"/{name}/", "/unrelated/")
+            for replacement in ("", wrong, line + "\n" + wrong):
+                part["text"] = original.replace(line, replacement)
+                with self.subTest(name=name, replacement=replacement), self.assertRaisesRegex(ValueError, name):
+                    self.verify(payload)
+
+    def test_ambiguous_skill_root_fails_even_when_last_path_is_correct(self):
         payload = prompt()
         part = payload[1]["content"][0]
-        part["text"] = part["text"].replace("r1/autopilot/", "r1/unrelated/")
-        with self.assertRaisesRegex(ValueError, "another skill source"):
+        part["text"] = part["text"].replace("- `r1`", "- `r1` = `/other`\n- `r1`")
+        with self.assertRaisesRegex(ValueError, "ambiguous skill root"):
             self.verify(payload)
+
+    def test_required_profiles_must_be_unique_and_match_their_descriptions(self):
+        for name, description in ROLES.items():
+            payload = prompt()
+            tool = payload[2]["tools"][0]["tools"][0]
+            role = tool["parameters"]["properties"]["agent_type"]
+            original = role["description"]
+            entry = f"{name}: {{\n{description}\n}}"
+            wrong = entry.replace(description, "Other profile.")
+            for replacement in ("", wrong, entry + "\n" + wrong):
+                role["description"] = original.replace(entry, replacement)
+                with self.subTest(name=name, replacement=replacement), self.assertRaisesRegex(ValueError, name):
+                    self.verify(payload)
 
     def test_wrong_working_directory_and_truncation_fail(self):
         for replacement in (("/fictional/checkout", "/other"), ("</INSTRUCTIONS>", ""), ("</skills_instructions>", "")):
