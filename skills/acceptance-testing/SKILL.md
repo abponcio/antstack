@@ -9,7 +9,15 @@ Use the agreed business outcome, acceptance criteria, a reachable target version
 
 For UI, start from the goal without a walkthrough. Before interacting, identify the next action, its scope and expected effect from the screen. Record any guess, wrong turn, hidden cue or coaching needed. If you already know the path, disclose that limit. A successful guided retry does not establish that the action was discoverable.
 
-Enter through the user's normal starting point. Exercise the whole journey, including a relevant business edge case. Observe the downstream result that matters to the user, such as whether a saved change survives reopening the record. Record the environment, fixture identifier, action and actual result for each required criterion. Capture a screenshot when it helps someone reproduce a defect and is safe to share.
+Enter through the user's normal starting point on the target build. Match each claim to a direct observation.
+
+- Complete the changed task. Check persistence through a fresh read or inspect the actual downstream effect. A toast, HTTP status or mocked call alone is insufficient. Clearly label simulated dependencies.
+- Exercise a realistic rejection where applicable. Establish the initial state, check the refusal and verify that protected records and side effects did not change. Check recovery if relevant. Never trigger a real charge, message or destructive action without authorization.
+- Smoke-test the nearest existing behavior that shares the changed path or data. Choose it by regression risk. Record it separately from the changed behavior even if one journey covers both.
+
+For browser work, coordinate short local recordings of the changed journey and smoke check on the lead's browser lane. One recording can cover both. Use safe fixtures and frame only the relevant app. Keep sensitive data, credentials and unrelated screens out. If recording is unsafe or unavailable, continue safe checks and name the missing evidence. A screenshot can supplement the observations. Keep recordings out of Git. Uploading or posting requires explicit permission.
+
+State the version, environment and safe fixture identifier once. Give each criterion a short expected vs observed result and an evidence reference. Use timestamps for clips. Inspect only relevant moments, requests or log excerpts. Reuse results for the same build, data and conditions. Do not replay a journey just to make a second recording. Track missing recordings separately from the behavior verdict. If the agreed evidence is required and unavailable, mark that requirement blocked.
 
 | Criterion verdict | Evidence |
 | --- | --- |

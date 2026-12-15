@@ -8,6 +8,12 @@ If a proposed fix depends on a guess, find an observation that could disprove it
 
 The assumption checks draw on pstack’s [Attack the Premise](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/principle-attack-the-premise/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/blast-radius/SKILL.md).
 
+## What proves the change works?
+
+Name a success, a realistic forbidden effect and a nearby behavior at risk. Use the cheapest check that can actually catch each failure. A date rule can often be settled with unit tests. A successful reschedule needs a fresh read from the owner. For a browser journey, record the change and a short smoke test locally, then pair the footage with the observed result. Use one run for both when practical. Keep the full logs local. Ask the runner for counts and return brief observations with evidence references. Inspect the relevant failure or uncertain result before drawing a conclusion. Keep recordings out of Git. Uploading or posting requires separate authorization.
+
+The [behavior exercises](cases/behavior-proof.md) include a success message with no saved change, a rejected write that still commits and two different concurrency decisions at the same scale.
+
 ## Can someone see what to do?
 
 The design rule comes from Steve Krug’s [Don’t Make Me Think](https://sensible.com/dont-make-me-think/) and pstack’s [Experience First](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md). Give a tester a goal without a walkthrough. Can they tell what the action affects and predict what will happen? If they hesitate, check the control, grouping and spacing before adding words. A familiar close icon can dismiss a sheet. Cancelling the booking deserves a visible label.
@@ -48,7 +54,7 @@ Antstack expects the account or workspace to supply its own user-authorization, 
    python3 tools/routing.py --apply
    ```
 
-4. Recheck both tools. Run `python3 -B tools/check_prompt.py` with the installed Codex CLI. Outside a project and inside this checkout it checks the instructions, the personal paths for Autopilot, UX Consistency and Acceptance Testing, and the native descriptions for the architect, reviewer, designer, UX developer and UAT tester. This verifies discovery. The [behavioral cases](cases/assumptions.md) check decisions. For a project that uses the Vitest laptop command, run `python3 -B tools/check_prompt.py --project /path/to/repo --project-rule-file templates/vitest-2-laptop.md` from Antstack to check the actual project recipe. A plugin update can introduce a new cache path. The routing checker reports pending paths, and `--apply` reconciles them. Repeat the relevant exercises after meaningful workflow or host changes.
+4. Recheck both tools. Run `python3 -B tools/check_prompt.py` with the installed Codex CLI. Outside a project and inside this checkout it checks the instructions, the personal paths for Autopilot, UX Consistency and Acceptance Testing, and the native descriptions for the architect, reviewer, QA engineer, designer, UX developer and UAT tester. This verifies discovery. The [behavioral cases](cases/assumptions.md) check decisions. For a project that uses the Vitest laptop command, run `python3 -B tools/check_prompt.py --project /path/to/repo --project-rule-file templates/vitest-2-laptop.md` from Antstack to check the actual project recipe. A plugin update can introduce a new cache path. The routing checker reports pending paths, and `--apply` reconciles them. Repeat the relevant exercises after meaningful workflow or host changes.
 5. Commit the reviewed sources and record the version and evidence. Use a trusted commit or reviewed diff as the source for drift checks. Reverting a source change and promoting the reviewed previous version restores its behavior. For routing, revert only the affected Antstack-owned entries after comparing live settings.
 
 The installation, routing and fresh-prompt checks are read-only by default. Run them after workflow changes to detect drift. An installation matching its source can still make a poor engineering decision, which is why the behavioral cases are separate.

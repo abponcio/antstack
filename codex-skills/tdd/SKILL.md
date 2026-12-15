@@ -23,6 +23,12 @@ Use the agreed behavior and existing callers to choose the public test boundary.
 
 When the interface itself needs design work, consult the local codebase-design skill for module and interface vocabulary.
 
+## Can the test catch a broken result?
+
+Choose the smallest public boundary that can show the failure. Unit-test rules with independent examples on both sides of a boundary. Use a feature test through the real handler and a test store for a write or access decision. Exercise browser-dependent behavior in a browser. A DOM test is useful for labels, errors and interaction state. A success message cannot establish that a write survived. Verify the saved value through a fresh read. For a rejected operation compare protected state before and after, including related effects when relevant.
+
+For a bug, reproduce it first and rerun the same check after the fix. Where practical, confirm a new test would catch a plausible defect on an isolated fixture or previous revision. Check the failure reason. A broken setup or missing selector does not reproduce lost data. Avoid altering shared code or data just to force a failure.
+
 ## Anti-patterns
 
 - **Implementation-coupled**: mocks internal collaborators, tests private methods, or pins an incidental storage representation. A persistence, authorization or query-scope contract can need a targeted storage check alongside the user-visible assertion. The tell: the test breaks when you refactor but behavior hasn't changed.

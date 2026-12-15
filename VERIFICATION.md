@@ -1,5 +1,25 @@
 # Antstack release verification
 
+## Evidence for a changed behavior
+
+December 15, 2026. Local pilot on top of `9108a1a`. The [behavior exercises](cases/behavior-proof.md) used a disposable fictional booking desk, a real local HTTP handler and SQLite. The same four date-rule and four feature tests ran on three versions.
+
+| Version | Observed behavior | Service tests |
+|---|---|---|
+| False success | The page said saved and returned HTTP 200. Reopening showed January 12 instead of 19. | Only the saved-record check failed. |
+| Bad rejection | A closed day returned HTTP 422. The store changed from January 12 to 18 anyway. | Only the closed-day preservation check failed. |
+| Correct behavior | Rejection kept 12. Correction persisted 19. | All eight passed. |
+
+Playwright drove Chromium 149 and compared the UI, API and database. The browser driver explicitly checked for the two planted mismatches. On the working version, leaving an edit to 21 without saving kept 19 and sent no extra update. The other booking stayed read-only on 13. Both desktop and 360-pixel emulation passed. An independent tester confirmed rejection, recovery, reload and the two dates on the list. Their extra check waited for a date input on the read-only detail page. Separate browser checks confirmed that page had no Save action. The recordings stayed local. Physical devices, production and load were outside the pilot.
+
+Read-only CLI exercises with inline workflow instructions rejected a message-only sign-off, chose unit coverage for the isolated rule, declined a distributed lock for a harmless repeat save and recommended enforcing single capacity after an observed double booking. A lead-only link exercise chose one app-only recording with fictional data. When recording was prohibited, the response kept the check private and reported the gap. These are samples of planning decisions. The booking tests above were separate executions.
+
+A 213-byte example summarized 5,007 bytes of passing test output and browser observations. That comparison concerns report length only. No matched token or cost measurement was available.
+
+All 36 offline tests passed sequentially. The pilot matched 37 files and two managed sections. Routing and fresh CLI prompt checks passed outside a project and inside Antstack, including all six required role descriptions. The profile check now covers QA. Discovery alone cannot establish future behavior.
+
+After approval, the installed copies passed the same drift, routing and prompt checks. A fresh read-only CLI trial in this checkout received the booking brief without inline workflow rules. It withheld sign-off, requested a single local browser recording and specified before-and-after storage checks for both bookings. The CLI checks disabled unrelated MCP startup for those commands. The desktop session also received the revised instructions.
+
 ## Focus styling for new designs
 
 December 15, 2026. An independent designer checked the scope of the [focus exercise](cases/first-look.md). The pilot and personal installation passed the drift and fresh-prompt checks inside and outside Antstack. Routing passed. A fresh read-only CLI trial with the installed global guidance and no supplied style rules used the field’s existing border, a distinct button fill and an inward change that kept the invalid field’s error visible. For an existing app, a separate run kept the Retry button consistent with its peers. These were text exercises. The runs disabled hooks, memory and unrelated MCP startup for those commands. No application was modified or visually tested.
