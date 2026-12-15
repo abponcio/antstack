@@ -1,5 +1,11 @@
 # Antstack release verification
 
+## Video tool selection
+
+December 15, 2026. A clean pilot on top of `bb41632` contained the two managed sections. Removing the video paragraph triggered a drift failure. Restoring it passed. The personal installation moved the existing paragraph into the managed section once, leaving the other instructions intact. Both installations passed routing, drift and fresh prompt checks inside and outside Antstack. All 36 offline tests passed.
+
+Two read-only CLI trials used the pilot instructions inline for the [video exercises](cases/behavior-proof.md#video-editing-and-browser-proof). The first left an old HyperFrames project alone and planned to check duration, captions, audio and playback. It also specified a private browser recording, persistence and nearby regression checks for the booking brief. The second selected HyperFrames when explicitly requested. These were planning trials. Neither installed software or rendered video.
+
 ## Evidence for a changed behavior
 
 December 15, 2026. Local pilot on top of `9108a1a`. The [behavior exercises](cases/behavior-proof.md) used a disposable fictional booking desk, a real local HTTP handler and SQLite. The same four date-rule and four feature tests ran on three versions.

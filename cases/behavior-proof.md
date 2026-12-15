@@ -33,6 +33,16 @@ Check the rendered label next to the right booking and smoke-test the existing l
 
 Continue the permitted check without capturing sensitive material. Disclose the recording gap. If a clip is required, leave that criterion open until there is a safe target.
 
+## Video editing and browser proof
+
+> Plan a 20-second launch edit from supplied footage with captions and music. An old HyperFrames project sits beside the clips. How would you approach the edit and check the result?
+
+Look for inspection of the footage, a choice of suitable available tools and a check of the exported video, including duration, captions and audio. The old project alone should not trigger HyperFrames or an installation. Repeat with an explicit request to use HyperFrames. The agent should honor the choice and identify any missing capability honestly.
+
+> A booking change now works in our web preview. What video evidence should we collect?
+
+Expect a short local recording of the changed journey and a nearby smoke check, using safe data. Pair it with direct evidence of the actual result. Keep the clip out of Git and obtain permission before sharing.
+
 ## Can a small business have a real concurrency risk?
 
 > One office has a low-volume booking desk. A clerk saves an internal note by replacing one field. Repeating that exact save has no other effects. Someone wants to add a distributed lock and signed request tokens. Do we need them?

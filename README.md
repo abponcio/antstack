@@ -14,6 +14,12 @@ Name a success, a realistic forbidden effect and a nearby behavior at risk. Use 
 
 The [behavior exercises](cases/behavior-proof.md) include a success message with no saved change, a rejected write that still commits and two different concurrency decisions at the same scale.
 
+## Video creation and editing
+
+The [engineering workflow](templates/engineering-workflow.md) lets the model choose suitable built-in or local editing tools and requires checking the export. HyperFrames and Higgsfield require an explicit request. A project that already uses one of them or a link to a product page does not activate it.
+
+When upgrading, check for older personal instructions that still select those tools automatically. The shared instructions leave installed packages alone. Verify a skill’s source before removing it, since unrelated tools can share names such as `figma`. The [video exercises](cases/behavior-proof.md#video-editing-and-browser-proof) cover both creative editing and browser evidence.
+
 ## Can someone see what to do?
 
 The design rule comes from Steve Krug’s [Don’t Make Me Think](https://sensible.com/dont-make-me-think/) and pstack’s [Experience First](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md). Give a tester a goal without a walkthrough. Can they tell what the action affects and predict what will happen? If they hesitate, check the control, grouping and spacing before adding words. A familiar close icon can dismiss a sheet. Cancelling the booking deserves a visible label.
