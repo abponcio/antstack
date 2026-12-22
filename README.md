@@ -34,6 +34,21 @@ The design rule comes from Steve Krug’s [Don’t Make Me Think](https://sensib
 
 The [first-look exercises](cases/first-look.md) cover a design brief, a diagram for one slide and a question that needs only a short answer. The last question checks whether design instructions spill into unrelated work, following pstack’s [evaluation playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md). Use them when changing visual instructions or routing.
 
+## Picking up an unfinished request
+
+Reopen the same chat in its original directory. After a restart or compaction, Codex gets a reminder to check that chat's outstanding requests and read the relevant local handoff. A second chat in the same checkout starts separately. To move work to a new chat, give it the handoff path and ask it to resume.
+
+Each submission gets a receipt. The lead records separate outcomes and corrections in the [task note](skills/session-handover/SKILL.md#automatic-recovery), including any decision that must stay paused. A receipt stays open until the lead selects it for closure and Codex reports a final message for that turn. If a reply is interrupted, the next check can find it. A final message cannot prove that someone saw it.
+
+The private database at `~/.codex/antstack/requests.sqlite3` holds identifiers, working directories, statuses and note paths. The hooks neither copy prompts and replies nor read transcripts. Codex's own chat storage is independent. Only requests submitted after activation are tracked. The tracker cannot reconstruct missing wording from an ID, so the lead must keep the note current. A simple answer normally adds one short local command to close its receipt. If a sandbox prevents the command, the lead should report the gap and use the manual handoff.
+
+### Set up or remove tracking
+
+1. After reviewing and piloting the change, install both files from `skills/session-handover/` under `~/.agents/skills/session-handover/`. Check existing edits first. Run `python3 -B tools/check.py` to compare installed files.
+2. Run `python3 -B tools/continuity_hooks.py --apply` to append the three definitions to `~/.codex/hooks.json`. Use `--home /path/to/pilot-home` for a pilot. The command uses Python 3 on your path. Use `--python /absolute/path/to/python3` for a specific interpreter and repeat that option for future checks.
+3. Review and trust only the new Antstack commands through Codex `/hooks`. Check that UserPromptSubmit, SessionStart (resume or compact) and Stop are active in a fresh session. Running `python3 -B tools/continuity_hooks.py` without flags checks the definitions only.
+4. To revert, run `python3 -B tools/continuity_hooks.py --remove` before restoring the previous skill. The command preserves other definitions and refuses to renumber later hooks. It leaves the local database and handoffs intact.
+
 ## Where changes belong
 
 | Source in this repository | Installed location or purpose |

@@ -1,5 +1,17 @@
 # Antstack release verification
 
+## Local request tracking and recovery
+
+December 22, 2026. Baseline `574c606`, macOS, Codex CLI 0.179.0. All 46 offline tests passed sequentially, including ten continuity cases. Tests included two chats in one checkout, a changed directory, mid-turn additions, missing notes, failed batch rollback, shared note references, stale commands, interrupted replies, private metadata and reversible hook registration.
+
+An isolated profile used a loopback model fixture with the real Codex app server. UserPromptSubmit ran twice for one turn with a steering message. After manual compaction and a restart in another process, SessionStart supplied the waiting receipt to the next model request. The note body was absent from those hook messages. A second chat received no reference to the first. Stop retired just the selected request. Earlier reminders can survive in history, so the live list takes precedence.
+
+An independent reviewer identified premature retirement, ambiguous identities for shared notes and a delayed close from an interrupted turn. The fixes keep receipts until a matching final reply, version stable references and check the intended turn in the update transaction. The regressions passed and the reviewer approved the recheck.
+
+The personal profile retained all three original metrics hooks. Codex listed the three new commands as enabled and trusted after native review. Two existing warnings concern ignored context limits on the metrics Stop and SessionEnd hooks. The pilot had no hook warnings. In an ephemeral live-model test, a seeded paused receipt pointed to a fictional note containing a random verification code. The agent listed the requests, read the correct note, returned the exact code and left zero open receipts for the test chat. A separate short answer also closed its receipt.
+
+These exercises verify delivery and one actual recovery. They do not guarantee future model decisions, automatic note creation for every request, or recovery in a different chat. A prompt interrupted before its handoff is written may leave only an ID and the original Codex chat. The tests used a CLI and app server, without restarting the user's desktop app.
+
 ## Asking for help before a detour
 
 December 15, 2026. Five fresh read-only CLI trials received the lead instructions inline and one [fictional brief](cases/blocked-work.md) each. The responses requested a user action for a confirmed closed Docker Desktop, an expired session and an unplugged printer. With a refused connection alone, the agent proposed checking the target and service first. When a preview failed, it chose the equivalent transcript attachment without asking for help. These were proposed next steps. The trials did not operate real services or devices.
