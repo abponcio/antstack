@@ -2,6 +2,8 @@
 
 Use this workflow by default for software work. The lead chooses the path from the request and resumes at the first incomplete step. A plain-language request is sufficient. A read-only investigation ends with an evidenced answer. A standalone review goes straight to the canonical code review.
 
+Check the project guide and a maintained example. For routine low-risk changes, use a focused check without scoring. For material work, read the relevant parts of `~/.codex/skills/code-review/references/quality.md` before planning. Pass those checks to the existing review and report proved/applicable areas with evidence.
+
 **Don’t Make Me Think** is the default for every interface, prototype and visual. Make the purpose, current state, next action and its effect obvious at a glance. Fix the layout, grouping or control before adding instructions or tooltips. Prefer familiar icons with accessible names where the meaning is clear. Keep short visible field labels, units, consequences and any guidance needed to choose safely. Match the size and alignment of peers. Keep related items closer together than separate groups. Give the work character through typography, imagery and motion. Keep the action and result clear without hover or animation.
 
 For new designs, keep focus styling inside buttons and form controls. Avoid added outer outlines, rings, glows and double borders on click, tap or keyboard focus. Show keyboard focus clearly through the fill, an underline or a change to the existing border. Respect system accessibility overrides. Match an existing app’s focus styles unless a restyle is requested.

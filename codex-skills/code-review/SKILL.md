@@ -36,6 +36,8 @@ A finding needs a concrete trigger or unmet requirement, source location, and im
 
 ## Verification and output
 
+For material changes, use the relevant areas of the [engineering playbook](references/quality.md). Include proved/applicable areas and brief evidence in this review. Flag failed and open checks separately. Skip scoring for routine low-risk changes. Keep any required output format.
+
 Read existing tests and run relevant checks when authorized and their effects are understood. Keep heavy checks sequential, bounded, one-worker, and without watch mode. A standalone review does not authorize application fixes, installs, migrations, snapshot updates, or live writes. Run mutating test tools only in an appropriate authorized scratch environment; otherwise explain the limitation.
 
 For a standalone implementation review give a verdict of APPROVE, APPROVE WITH CHANGES, or NEEDS CHANGES. A material unresolved criterion requires NEEDS CHANGES. Return one concise report: findings by severity with verified locations and smallest useful fixes, reviewed scope/base, actual validation, and remaining gaps. Use the user's requested format when supplied. Withhold approval when material validation or requirement evidence is missing; do not present an evidence gap as a confirmed bug. No findings means say so, with the checked scope and limits. During authorized implementation, fix findings and review the affected changes before final verification.

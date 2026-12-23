@@ -93,6 +93,7 @@ def run_case(workspace):
         "Return the requested structured answer.",
         (ROOT / "roles/code_reviewer.toml").read_text(),
         (ROOT / "codex-skills/code-review/SKILL.md").read_text(),
+        (ROOT / "codex-skills/code-review/references/quality.md").read_text(),
         (CASE / "request.md").read_text(),
     ])
     answer_path = workspace / "answer.json"

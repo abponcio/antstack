@@ -72,6 +72,8 @@ class ReviewerCaseTest(unittest.TestCase):
 
     @mock.patch.object(review_case.subprocess, "Popen")
     def test_normal_cli_path_without_a_model(self, popen):
+        process = mock.Mock(returncode=0)
+
         def fake_codex(command, **kwargs):
             self.assertIn("--ignore-user-config", command)
             self.assertIn("--ephemeral", command)
@@ -93,11 +95,14 @@ class ReviewerCaseTest(unittest.TestCase):
             self.assertEqual(output.parent, kwargs["cwd"])
             output.write_text(json.dumps(self.answer))
             kwargs["stdout"].write('{"type":"turn.started"}\n{"type":"turn.completed"}\n')
-            return mock.Mock(returncode=0)
+            return process
 
         popen.side_effect = fake_codex
         with tempfile.TemporaryDirectory() as temp:
             self.assertEqual(review_case.run_case(Path(temp)), self.answer)
+        prompt = process.communicate.call_args.args[0]
+        playbook = review_case.ROOT / "codex-skills/code-review/references/quality.md"
+        self.assertIn(playbook.read_text(), prompt)
 
     @mock.patch.object(review_case.os, "killpg")
     @mock.patch.object(review_case.subprocess, "Popen")

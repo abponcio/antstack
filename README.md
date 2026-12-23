@@ -108,3 +108,31 @@ Impeccable is available by request. For example, “Use Impeccable to critique t
 - **Approval boundary** — “Review this PR” requests a review. Publishing a reply, changing a ticket and pushing a fix each follow the actual authorization.
 
 See [verification evidence](VERIFICATION.md) for what was exercised and its limits. The original local activation receipt and machine-specific patch stay outside Git.
+
+## Local token pilot
+
+Only this checkout loads the pilot in AGENTS.md. Keep it out of global instructions until a separate rollout decision. To stop, remove just the local pilot section. No new hooks or background jobs are needed.
+
+### Matched comparison
+
+1. Before starting, record the case, fixture revision, expected result, negative case, nearby regression and required reviews. Use isolated fresh threads, identical inputs, permissions, model, reasoning effort, speed and environment. Change only the workflow. Alternate which arm goes first across independent cases. Never duplicate production actions.
+2. Count the whole task through acceptance, including follow-ups, failed attempts, fixes and verification. Supply every separate root once. Descendants are included automatically. Use only completed, dedicated local threads. If a thread spans cases, a child is missing, an external model contributes unmeasured work or the workload differs, leave off `--matched`. Preserve failed cases in the results.
+3. Have a reviewer assess both outcomes against the same criteria, blind to usage. A missed defect, weaker assurance, skipped check or unresolved finding blocks a win. Record the evidence separately. The tool relies on that assessment and the operator's match attestation. It cannot judge quality or identify missing roots.
+4. From the checkout, run this read-only comparison. Replace the example IDs. Omit the last line for an ungraded count.
+
+   ```sh
+   python3.12 -B tools/token_trial.py --baseline BASE_ID --pilot PILOT_ID \
+     --matched --quality both-pass
+   ```
+
+The local reader expects Codex CLI 0.179-style thread edges and per-call usage records. It checks the model and effort, reconciles totals with the local thread index, and reports raw input plus output. Cached input is already in input and reasoning is already in output. A negative change means fewer tokens. Compare uncached input, cached input and output separately because cache warmth can differ. This does not estimate credits, quota or time saved. Exit 1 means ungraded or unmatched, exit 2 means unreadable or incomplete evidence.
+
+Keep order, raw counts, quality failures and rework visible for each case. Look for repeatable reductions across representative tasks, including multi-agent work and one-off checks. Compare total tokens across matched pairs and the median pair change. Any quality regression blocks promotion even when the total falls. A single favorable pair cannot establish a general saving.
+
+## Engineering quality
+
+A routine, low-risk fix needs a focused check. For a material change, the global engineering instructions and the Code Review skill share [one playbook](codex-skills/code-review/references/quality.md). It installs at `~/.codex/skills/code-review/references/quality.md` with the skill. Keep product examples and release requirements in their owning workspace. No per-project copy of the general rule is needed.
+
+The existing review reports evidence coverage, such as “3/4 proved. The old client still needs a page-two check.” A failed or open material check blocks approval. A full score cannot authorize a release. Run the [review exercises](cases/engineering-quality.md) after relevant changes and verify installation and fresh prompt delivery as above. See [release evidence](VERIFICATION.md#engineering-quality-release).
+
+Keep token comparisons separate. Supply a single `--quality` assessment to the token reader. Repeated grades are rejected.

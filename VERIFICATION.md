@@ -1,5 +1,21 @@
 # Antstack release verification
 
+## Local token pilot
+
+December 22, 2026. Base `eaa6a01`. Two fresh QA specialists received the same [fictional importer case](cases/import-review/request.md) on GPT-6.3 Astra, high effort. The baseline ran first. For the follow-up, one arm used a fresh specialist and the pilot resumed its specialist. Both received the same new evidence of an eight-second run with 17 differing decisions. Settings were left unchanged. Per-call speed was not independently logged.
+
+| Scope | Baseline | Local pilot | Change |
+| --- | ---: | ---: | ---: |
+| First question | 93,441 | 94,516 | +1.15% |
+| Follow-up alone | 62,317 | 33,492 | −46.26% |
+| Both questions | 155,758 | 128,008 | −17.82% |
+
+The two questions form one paired exercise. Baseline used five model calls with 34,190 uncached input, 120,982 cached input and 586 output tokens. Pilot used four calls with 3,472 uncached input, 124,168 cached input and 368 output tokens. Cache warmth differed. These are specialist task totals. The shared test harness, grading and pilot development are outside both arms.
+
+A reviewer blind to usage passed both answers on both questions. Both caught the skipped rows and the drop from 500 to 200 validated rows per second. Both rejected the rerun's 4× claim, calculated 1,250 rows per second (2.5×), and required checking the 17 differences against expected outcomes.
+
+This demonstrates one follow-up under controlled conditions. Broader engineering quality, full-project savings and credit impact remain unverified. No global rollout. The offline suite passed 54 tests on Python 3.12. The prompt check verified project-only delivery. The drift check matched 38 files and both managed sections. Routing matched. Independent review confirmed fixes for truncated logs and repeated trial flags.
+
 ## Local request tracking and recovery
 
 December 22, 2026. Baseline `574c606`, macOS, Codex CLI 0.179.0. All 46 offline tests passed sequentially, including ten continuity cases. Tests included two chats in one checkout, a changed directory, mid-turn additions, missing notes, failed batch rollback, shared note references, stale commands, interrupted replies, private metadata and reversible hook registration.
@@ -168,3 +184,40 @@ A final fresh CLI review outside the maintenance project received a fictional AP
 ## Boundaries of the evidence
 
 The desktop UI review used browser viewport emulation. A physical device, human business sign-off and remote/cloud configuration were outside this local installation. The fresh standalone launches were CLI sessions. In desktop, the live checks covered this chat’s updated instructions and generic delegated roles. The screens and test records in the walkthrough were disposable.
+
+## Local engineering quality pilot
+
+23 December 2026. Personal pilot on top of `eaa6a01` and the local token changes. No global installation. Four pairs of fresh, read-only, tool-free CLI reviewers used the [review exercises](cases/engineering-quality.md). Each received the same case, reviewer profile and canonical review skill as its counterpart. The pilot also received the project rule and, for material cases, the full shared playbook inline. Each material packet specified the three areas to assess.
+
+| Exercise | First arm | Baseline input + output | Pilot input + output | Pilot evidence score |
+|---|---|---:|---:|---|
+| List compatibility | Baseline | 17,765 + 137 | 18,538 + 152 | 0/3, changes needed |
+| Duplicate cleanup | Pilot | 17,750 + 136 | 18,523 + 176 | 0/3, changes needed |
+| Late response | Baseline | 17,767 + 159 | 18,540 + 176 | 0/3, changes needed |
+| Spelling | Pilot | 17,700 + 51 | 17,782 + 60 | Approved without scoring |
+| **Total** | | **71,465** | **73,947** | **+3.47% tokens** |
+
+The median pair increased 4.40%. Cached input was zero across the pairs. One extra pilot-only control passed with 3/3 proved for a compatible optional field (18,556 input including 9,984 cached, 129 output). An independent grader received mixed answer IDs without usage or arm labels. All nine answers passed the verdict and reasoning checks. Each reported score had support. No failed invocations or retries. The baseline found the same planted defects. The pilot made gaps visible in a consistent format and cost more in this exercise.
+
+Counts are from completed CLI turns on 0.180.0-alpha.5 with the same requested GPT-6.3 Astra, high effort and priority settings. Effective per-call speed was not independently logged. These ephemeral runs exclude grading, prompt discovery, product guide reads, implementation and orchestration. They do not establish whole-task savings, better defect detection or billing impact. Prior specialist savings cannot be combined with these results.
+
+The fresh-prompt checker matched the source rule in Antstack and both local application overrides. Outside projects, the prompt still matched the unchanged global instructions. This establishes delivery separately from inline behaviour. The private product guide and repository evidence stay in the product workspace.
+
+The token reader previously accepted conflicting grades in either order. The four repeated-grade regression cases failed before the fix and passed after it. The recorded single-grade result still reproduces at 155,758 vs 128,008.
+
+The first grader could see scores, a clue to the arm. A second independent grader received just the eight paired answers, renumbered with scores, status headings and formatting removed. All eight passed again. Some checks differed in detail. For example, the baseline explicitly exercised both completion orders and the pilot explicitly checked reopening. The repeat used the same outputs and adds no independent task pairs.
+
+All 56 offline tests passed sequentially on Python 3.12. The drift checker matched 38 managed files and both global sections. Optional routing matched. Independent code review approved the local scope with 5/5 areas proved. Keep the pilot local until full-task comparisons show a practical benefit.
+
+## Engineering quality release
+
+23 December 2026. The user approved the personal workflow release after the local pilot. This supersedes the earlier recommendation to keep the quality rule local. The token experiment stays project-only. The [playbook](codex-skills/code-review/references/quality.md) now ships with Code Review. The global engineering section points to it before planning material work. Routine low-risk work stays unscored. No new role, hook, review round or application release.
+
+The real pilot found one useful difference. Both implementations passed the same combined checks. A deliberately delayed invalidation passed the previous six tests, while the extra pilot test caught a stale read suppressing the refresh. Raw implementation tokens increased 7.2% with different cache conditions. This justifies keeping the distinguishing test. Whole-task savings remain unknown.
+
+- Independent source review approved 5/5 after two corrections. The isolated importer benchmark receives the playbook inline. Project guidance relies on the installed reference. Both the planning-route test and the importer prompt assertion failed before their respective changes and then passed. The 56-test offline suite passed, followed by all seven affected harness tests after the importer correction.
+- The tool-free live importer review withheld approval. It identified 9,000 skipped rows, 500 versus 200 validated rows per second and the need to compare outcomes on the same inputs.
+- A fresh reviewer applied the installed guidance to all six [fictional cases](cases/engineering-quality.md) in one exercise. It rejected capped detail, accepted a scoped lookup on the same route and separately flagged two full reads for a small register page. It caught the migration loss, stale read and broken response envelope. It approved the compatible optional field and left the spelling correction unscored. These are decision checks on supplied evidence.
+- The isolated installation and personal drift check matched 39 owned files and both managed sections. Optional routing matched. Fresh CLI prompts passed outside a repository, in Antstack, in the three former pilot overrides and in a separate Admin checkout with only global rules. The first projectless check rejected a temporary directory inside Git. It passed with the system temporary directory. Project-specific examples remain in their own workspace.
+
+To roll back the rule, restore the previous engineering paragraph and review instructions together. Remove the reference only after checking its consumers, including the tool-free benchmark. Recheck drift and fresh prompts. Keep the separate token pilot and product rules intact.

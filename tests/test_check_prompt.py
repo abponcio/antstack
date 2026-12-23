@@ -60,6 +60,16 @@ class PromptDeliveryTests(unittest.TestCase):
         self.verify(prompt())
         self.verify(prompt(PROJECT), PROJECT, "Run one worker.  \r\nKeep artifacts local.\r\n")
 
+    def test_quality_playbook_is_shared_by_planning_and_review(self):
+        root = check_prompt.ROOT
+        workflow = check_prompt.read_rules(root / "templates/engineering-workflow.md")
+        review = root / "codex-skills/code-review"
+        reference = "references/quality.md"
+        self.assertIn(f"~/.codex/skills/code-review/{reference}", workflow)
+        self.assertIn(reference, check_prompt.read_rules(review / "SKILL.md"))
+        check_prompt.read_rules(review / reference)
+        self.assertNotIn("Local engineering quality pilot", (root / "AGENTS.md").read_text())
+
     def test_local_override_precedes_base_instructions(self):
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary)
